@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "test": "cross-env NODE_ENV=test jest --runInBand",
+    "seed": "node prisma/seed.js"
+  },
+  "jest": {
+    "testEnvironment": "node"
+  }
+}

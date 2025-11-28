@@ -1,0 +1,51 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Motorista {
+  id        Int       @id @default(autoincrement())
+  nome      String
+  cpf       String    @unique
+  jornadas  Jornada[]
+  viagens   Viagem[]
+  eventos   Evento[]
+}
+
+model Jornada {
+  id           Int       @id @default(autoincrement())
+  motoristaId  Int
+  motorista    Motorista @relation(fields: [motoristaId], references: [id])
+  inicio       DateTime
+  fim          DateTime?
+  latitudeIni  Float?
+  longitudeIni Float?
+  latitudeFim  Float?
+  longitudeFim Float?
+}
+
+model Viagem {
+  id           Int       @id @default(autoincrement())
+  motoristaId  Int
+  motorista    Motorista @relation(fields: [motoristaId], references: [id])
+  inicio       DateTime
+  fim          DateTime?
+  latitudeIni  Float?
+  longitudeIni Float?
+  latitudeFim  Float?
+  longitudeFim Float?
+}
+
+model Evento {
+  id          Int       @id @default(autoincrement())
+  motoristaId Int
+  motorista   Motorista @relation(fields: [motoristaId], references: [id])
+  tipo        String
+  data        DateTime  @default(now())
+  latitude    Float?
+  longitude   Float?
+}
